@@ -24,6 +24,30 @@
           "value": "若存在这样的例子，它会在相应维数把双二次平方和秩的下界提高到所有弱容许增广图给出的下界之上。"
         }
       },
+      "review": {
+        "boundary_cases": "The dimensions can coincide. The witness can use row-degenerate or column-degenerate edges, and violating both conditions is allowed. A complementary two-cycle is allowed in comparison graphs.",
+        "correspondence": {
+          "conclusion": "One witness simultaneously attains its displayed edge count as the minimum SOS length and exceeds the edge count of every weakly admissible comparison graph in its dimensions.",
+          "correspondence": "The finite graph type encodes the two edge sets, the real bilinear maps encode all potential squares, and the finite comparison class makes the strict universal comparison equivalent to exceeding the weak augmented maximum.",
+          "definitions": "The standing dimension convention and the definitions of cells, two-edge halves, graph simplicity, occupation, complementary edges, weak admissibility and SOS rank are those in Sections One and Two.",
+          "hypotheses": "The witness is simple and its one-edge graph has no four-cycle. At least one of the two violation predicates holds. Comparison graphs are simple and satisfy all four weak conditions.",
+          "reviewer": "site-review-qfu-_l8DmBCxXf5weg4SfC8PcrwrbSNWiPFYixqqiQc",
+          "scope": "The baseline is the weak augmented maximum from Theorem Ten, identified by the inequality chain that introduces the open problems. Problem Three is separately numbered and asks for a single witness.",
+          "source_statement": "Section Nine, Open Problem Three, asks for an irreducible doubly simple form that violates the local opposite-cell condition or the cross-cell condition and improves the SOS rank lower bound."
+        },
+        "dependencies": "Section One gives the rank convention. Section Two supplies the graph definitions and form. Theorem Ten and the immediately preceding inequality chain identify the bound used in the frozen question.",
+        "domains": "The dimensions are natural numbers with at least two columns and at least as many rows as columns. Coordinates are real, and the comparison uses the very same graph type as the witness.",
+        "evidence": {
+          "audit_sha256": "8a543568a0a99781ad92a4fe35d920a45a132fe2d2474c20b15118aa31a18ea1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31f360ef3e1c1b247464ef5daf27fe87f7d1f9c76b3d49d8064d16703f7e386c"
+        },
+        "nonvacuity": "The empty graph belongs to the weak comparison class, which is finite and has a maximum. The displayed squares give an attained length, with universal minimality and the strict inequality still required.",
+        "preparer": "site-publication-91593de8ffd2629822cd034452d84b066ab03a0a",
+        "reviewer": "site-review-qfu-_l8DmBCxXf5weg4SfC8PcrwrbSNWiPFYixqqiQc",
+        "source_sha256": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511",
+        "target_digest": "daebb19ab8b953035b2e8224a54364a288016c331edb66440785fd58fd076e26"
+      },
       "source": {
         "authors": [
           "Liqun Qi",
@@ -36,7 +60,7 @@
         "revision": "91593de8ffd2629822cd034452d84b066ab03a0a",
         "sha256": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "daebb19ab8b953035b2e8224a54364a288016c331edb66440785fd58fd076e26"
     }
   }
