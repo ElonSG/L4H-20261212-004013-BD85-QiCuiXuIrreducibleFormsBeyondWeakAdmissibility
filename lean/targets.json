@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004013-BD85-QiCuiXuIrreducibleFormsBeyondWeakAdmissibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist integers $m\\ge n\\ge 2$ and a simple augmented bipartite graph $G=(S,T,E_1\\cup E_2)$ of size $m\\times n$ whose associated doubly simple biquadratic form $P_G$ is irreducible, for which $G$ violates $\\mathrm{W2}^{\\prime}$ or $\\mathrm{W3}$, and whose SOS rank provides a strict improvement over the weak augmented lower bound for $\\mathrm{BSR}(m,n)$ in Theorem Ten?\n\nConcretely, can one find such a graph with\n$$\\operatorname{SOS}(P_G)=|E_1|+|E_2|>z_{\\mathrm{wA}}(m,n)\\,?$$\nHere $z_{\\mathrm{wA}}(m,n)$ is the greatest total edge count of a weakly admissible simple augmented bipartite graph of the same dimensions. Thus the last inequality requires the witness to have more edges than every such weakly admissible graph.",
+          "title": "Irreducible biquadratic forms that violate weak conditions and improve rank bounds",
+          "value": "An example would raise the lower bound for the biquadratic sum of squares rank in its dimensions beyond the bound supplied by all weakly admissible augmented graphs."
+        },
+        "zh": {
+          "statement": "是否存在整数 $m\\ge n\\ge 2$ 和一个 $m\\times n$ 的简单增广二部图 $G=(S,T,E_1\\cup E_2)$，使得它对应的双简单双二次型 $P_G$ 不可约，图 $G$ 违反 $\\mathrm{W2}^{\\prime}$ 或 $\\mathrm{W3}$，并且其平方和秩严格改进定理十给出的 $\\mathrm{BSR}(m,n)$ 的弱增广下界？\n\n具体要求是\n$$\\operatorname{SOS}(P_G)=|E_1|+|E_2|>z_{\\mathrm{wA}}(m,n).$$\n这里 $z_{\\mathrm{wA}}(m,n)$ 是同一维数下弱容许简单增广二部图的最大总边数。因此，最后一个不等式要求见证图的总边数超过该维数下每一个弱容许简单增广二部图的总边数。",
+          "title": "用违反弱条件的不可约双二次型改进平方和秩下界",
+          "value": "若存在这样的例子，它会在相应维数把双二次平方和秩的下界提高到所有弱容许增广图给出的下界之上。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Liqun Qi",
+          "Chunfeng Cui",
+          "Yi Xu"
+        ],
+        "locator": "Section Nine, Open Problem Three, printed pages thirty-two and thirty-three.",
+        "path": "README.md",
+        "prior_credit": "Qi, Cui and Xu give the weak augmented lower bound in Theorem Ten. Their examples in Sections Seven and Eight show that dropping either condition can allow reducible forms.",
+        "revision": "91593de8ffd2629822cd034452d84b066ab03a0a",
+        "sha256": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511"
+      },
+      "state": "preparing",
+      "target_digest": "daebb19ab8b953035b2e8224a54364a288016c331edb66440785fd58fd076e26"
+    }
+  }
 }
