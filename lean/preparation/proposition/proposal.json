@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist integers $m\\ge n\\ge 2$ and a simple augmented bipartite graph $G=(S,T,E_1\\cup E_2)$ of size $m\\times n$ whose associated doubly simple biquadratic form $P_G$ is irreducible, for which $G$ violates $\\mathrm{W2}^{\\prime}$ or $\\mathrm{W3}$, and whose SOS rank provides a strict improvement over the weak augmented lower bound for $\\mathrm{BSR}(m,n)$ in Theorem Ten?",
+      "id": "witness",
+      "lean_fragment": "    2 ≤ n ∧ n ≤ m ∧ ∃ G : Graph, simple G ∧ noFourCycle G ∧\n      (violatesLocalOppositeCondition G ∨ violatesCrossCellCondition G) ∧\n      hasSOS G (edgeCount G) ∧ (∀ r : ℕ, hasSOS G r → edgeCount G ≤ r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows are indexed by $S=[m]$ and the columns by $T=[n]$. A one-edge is a cell $(i,j)$, and a two-edge $e=(i,j;k,\\ell)$ has two distinct cells called its halves. A two-edge is nondegenerate if $i\\ne k$ and $j\\ne\\ell$. Simplicity means that no two-edge half belongs to $E_1$ or is a half of another two-edge. The one-edge graph is free of four-cycles, as required by $\\mathrm{W1}$. A cell is occupied if it is a one-edge or a half of a two-edge.",
+      "id": "augmented-graph",
+      "lean_fragment": "    let Cell := Fin m × Fin n\n    let TwoEdge := Cell × Cell\n    let Graph := Finset Cell × Finset TwoEdge\n    let halves (e : TwoEdge) : Finset Cell := {e.1, e.2}\n    let opposite (e : TwoEdge) : Finset Cell := {(e.1.1, e.2.2), (e.2.1, e.1.2)}\n    let nondegenerate (e : TwoEdge) : Prop := e.1.1 ≠ e.2.1 ∧ e.1.2 ≠ e.2.2\n    let occupied (G : Graph) (c : Cell) : Prop :=\n      c ∈ G.1 ∨ ∃ e ∈ G.2, c ∈ halves e\n    let simple (G : Graph) : Prop :=\n      (∀ e ∈ G.2, e.1 ≠ e.2 ∧ Disjoint (halves e) G.1) ∧\n        ∀ e ∈ G.2, ∀ f ∈ G.2, e ≠ f → Disjoint (halves e) (halves f)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The rows are indexed by $S=[m]$ and the columns by $T=[n]$. A one-edge is a cell $(i,j)$, and a two-edge $e=(i,j;k,\\ell)$ has two distinct cells called its halves. A two-edge is nondegenerate if $i\\ne k$ and $j\\ne\\ell$. Simplicity means that no two-edge half belongs to $E_1$ or is a half of another two-edge. The one-edge graph is free of four-cycles, as required by $\\mathrm{W1}$. A cell is occupied if it is a one-edge or a half of a two-edge.",
+      "id": "one-edge-four-cycle",
+      "lean_fragment": "    let noFourCycle (G : Graph) : Prop :=\n      ∀ i k : Fin m, ∀ j l : Fin n, i ≠ k → j ≠ l →\n        ¬ ((i, j) ∈ G.1 ∧ (i, l) ∈ G.1 ∧ (k, j) ∈ G.1 ∧ (k, l) ∈ G.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real vectors $x\\in\\mathbb R^m$ and $y\\in\\mathbb R^n$, the associated form is\n$$P_G(x,y)=\\sum_{(i,j)\\in E_1}(x_i y_j)^2+\\sum_{(i,j;k,\\ell)\\in E_2}(x_i y_j+x_k y_\\ell)^2.$$",
+      "id": "displayed-form",
+      "lean_fragment": "    let edgeCount (G : Graph) : ℕ := G.1.card + G.2.card\n    let form (G : Graph) (x : Fin m → ℝ) (y : Fin n → ℝ) : ℝ :=\n      G.1.sum (fun c => (x c.1 * y c.2) ^ 2) +\n        G.2.sum (fun e => (x e.1.1 * y e.1.2 + x e.2.1 * y e.2.2) ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its SOS rank $\\operatorname{SOS}(P_G)$ is the least number of squares of real bilinear forms that represent it for every $x,y$. It is irreducible when this number is $|E_1|+|E_2|$. The number $\\mathrm{BSR}(m,n)$ is the maximum SOS rank among all SOS biquadratic forms of size $m\\times n$.",
+      "id": "minimum-sos-length",
+      "lean_fragment": "    let Bilinear := (Fin m → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] ℝ\n    let hasSOS (G : Graph) (r : ℕ) : Prop :=\n      ∃ f : Fin r → Bilinear, ∀ (x : Fin m → ℝ) (y : Fin n → ℝ),\n        form G x y = Finset.univ.sum (fun a : Fin r => (f a x y) ^ 2)\n    2 ≤ n ∧ n ≤ m ∧ ∃ G : Graph, simple G ∧ noFourCycle G ∧\n      (violatesLocalOppositeCondition G ∨ violatesCrossCellCondition G) ∧\n      hasSOS G (edgeCount G) ∧ (∀ r : ℕ, hasSOS G r → edgeCount G ≤ r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- A violation of $\\mathrm{W2}^{\\prime}$ occurs if some nondegenerate two-edge $(i,j;k,\\ell)$ has both opposite cells $(i,\\ell)$ and $(k,j)$ in $E_1$.",
+      "id": "local-opposite-violation",
+      "lean_fragment": "    let violatesLocalOppositeCondition (G : Graph) : Prop :=\n      ∃ e ∈ G.2, nondegenerate e ∧ ∀ c ∈ opposite e, c ∈ G.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- A violation of $\\mathrm{W3}$ occurs if there is a vertex-disjoint pair of edges, at least one a two-edge, for which every cross cell is occupied. For an edge $e$, let $S(e)$ and $T(e)$ be its row and column sets. Edges are vertex-disjoint when their row sets are disjoint and their column sets are disjoint. Their cross cells are $(S(e)\\times T(f))\\cup(S(f)\\times T(e))$.",
+      "id": "cross-cell-violation",
+      "lean_fragment": "    let vertexDisjoint (A B : Finset Cell) : Prop :=\n      Disjoint (A.image Prod.fst) (B.image Prod.fst) ∧\n        Disjoint (A.image Prod.snd) (B.image Prod.snd)\n    let crossCells (A B : Finset Cell) : Finset Cell :=\n      (A.image Prod.fst).product (B.image Prod.snd) ∪\n        (B.image Prod.fst).product (A.image Prod.snd)\n    let violatesCrossCellCondition (G : Graph) : Prop :=\n      (∃ c ∈ G.1, ∃ e ∈ G.2, vertexDisjoint {c} (halves e) ∧\n        ∀ q ∈ crossCells {c} (halves e), occupied G q) ∨\n      (∃ e ∈ G.2, ∃ f ∈ G.2, vertexDisjoint (halves e) (halves f) ∧\n        ∀ q ∈ crossCells (halves e) (halves f), occupied G q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- Weak admissibility requires $\\mathrm{W1}$, $\\mathrm{W2}$, $\\mathrm{W2}^{\\prime}$ and $\\mathrm{W3}$. Condition $\\mathrm{W2}$ forbids directed cycles in the dependency graph except for two-cycles between complementary two-edges. Its vertices are the nondegenerate two-edges. There is an arc $e\\to f$ for distinct vertices when both opposite cells of $e$ are occupied and at least one is a half of $f$. Two nondegenerate two-edges are complementary when the halves of each are the opposite cells of the other.",
+      "id": "weak-admissibility-cycles",
+      "lean_fragment": "    let dependency (G : Graph) (e f : TwoEdge) : Prop :=\n      e ∈ G.2 ∧ f ∈ G.2 ∧ nondegenerate e ∧ nondegenerate f ∧ e ≠ f ∧\n        halves f ≠ opposite e ∧ (∀ c ∈ opposite e, occupied G c) ∧\n        ∃ c ∈ halves f, c ∈ opposite e\n    let noDisallowedCycle (G : Graph) : Prop :=\n      ¬ ∃ (k : ℕ) (cycle : Fin k → TwoEdge), 2 ≤ k ∧ Function.Injective cycle ∧\n        ∀ i : Fin k, dependency G (cycle i) (cycle (finRotate k i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Concretely, can one find such a graph with\n$$\\operatorname{SOS}(P_G)=|E_1|+|E_2|>z_{\\mathrm{wA}}(m,n)\\,?$$\nHere $z_{\\mathrm{wA}}(m,n)$ is the greatest total edge count of a weakly admissible simple augmented bipartite graph of the same dimensions. Thus the last inequality requires the witness to have more edges than every such weakly admissible graph.",
+      "id": "strict-weak-bound",
+      "lean_fragment": "      ∀ H : Graph, simple H → noFourCycle H → noDisallowedCycle H →\n        ¬ violatesLocalOppositeCondition H → ¬ violatesCrossCellCondition H →\n        edgeCount H < edgeCount G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-91593de8ffd2629822cd034452d84b066ab03a0a",
+  "reading": {
+    "en": {
+      "contribution": "The target seeks a single graph with a minimal displayed sum of real bilinear squares and with at least one of the two specified violations. Its edge count must exceed that of every weakly admissible graph of the same dimensions.",
+      "credit": "Liqun Qi, Chunfeng Cui and Yi Xu pose the third open problem in Section Nine. Their Theorem Ten gives the weak augmented lower bound. Their examples in Sections Seven and Eight show that removing either prohibition can admit reducible forms.",
+      "motivation": "The weak conditions guarantee that a simple graph has a displayed sum of bilinear squares of minimum length. The third question asks whether a graph violating either the local opposite-cell condition or the cross-cell condition can strictly improve the weak augmented rank bound in its dimensions.",
+      "statement": "Do there exist integers $m\\ge n\\ge 2$ and a simple augmented bipartite graph $G=(S,T,E_1\\cup E_2)$ of size $m\\times n$ whose associated doubly simple biquadratic form $P_G$ is irreducible, for which $G$ violates $\\mathrm{W2}^{\\prime}$ or $\\mathrm{W3}$, and whose SOS rank provides a strict improvement over the weak augmented lower bound for $\\mathrm{BSR}(m,n)$ in Theorem Ten?\n\nConcretely, can one find such a graph with\n$$\\operatorname{SOS}(P_G)=|E_1|+|E_2|>z_{\\mathrm{wA}}(m,n)\\,?$$\nHere $z_{\\mathrm{wA}}(m,n)$ is the greatest total edge count of a weakly admissible simple augmented bipartite graph of the same dimensions. Thus the last inequality requires the witness to have more edges than every such weakly admissible graph.",
+      "title": "Irreducible biquadratic forms that violate weak conditions and improve rank bounds"
+    },
+    "zh": {
+      "contribution": "冻结命题要求同一个见证图的逐边实双线性平方和达到最少项数，并至少违反指定的两项条件之一。见证图的总边数还须超过同维数的每一个弱容许图。",
+      "credit": "Liqun Qi、Chunfeng Cui 和 Yi Xu 在第九节提出开放问题三。原作者在定理十给出弱增广下界，并在第七节和第八节用可约例子说明删除任一限制的后果。",
+      "motivation": "满足弱条件的简单增广图，其逐边双线性平方和达到最少项数。开放问题三考察违反局部对角格限制或跨边格限制的例子，能否在相同维数严格改进弱增广秩下界。",
+      "statement": "是否存在整数 $m\\ge n\\ge 2$ 和一个 $m\\times n$ 的简单增广二部图 $G=(S,T,E_1\\cup E_2)$，使得它对应的双简单双二次型 $P_G$ 不可约，图 $G$ 违反 $\\mathrm{W2}^{\\prime}$ 或 $\\mathrm{W3}$，并且其平方和秩严格改进定理十给出的 $\\mathrm{BSR}(m,n)$ 的弱增广下界？\n\n具体要求是\n$$\\operatorname{SOS}(P_G)=|E_1|+|E_2|>z_{\\mathrm{wA}}(m,n).$$\n这里 $z_{\\mathrm{wA}}(m,n)$ 是同一维数下弱容许简单增广二部图的最大总边数。因此，最后一个不等式要求见证图的总边数超过该维数下每一个弱容许简单增广二部图的总边数。",
+      "title": "用违反弱条件的不可约双二次型改进平方和秩下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004013-BD85-QiCuiXuIrreducibleFormsBeyondWeakAdmissibility",
+  "review_scope": {
+    "boundary_cases": "The dimensions can coincide. The witness can use row-degenerate or column-degenerate edges, and violating both conditions is allowed. A complementary two-cycle is allowed in comparison graphs.",
+    "correspondence": {
+      "conclusion": "One witness simultaneously attains its displayed edge count as the minimum SOS length and exceeds the edge count of every weakly admissible comparison graph in its dimensions.",
+      "correspondence": "The finite graph type encodes the two edge sets, the real bilinear maps encode all potential squares, and the finite comparison class makes the strict universal comparison equivalent to exceeding the weak augmented maximum.",
+      "definitions": "The standing dimension convention and the definitions of cells, two-edge halves, graph simplicity, occupation, complementary edges, weak admissibility and SOS rank are those in Sections One and Two.",
+      "hypotheses": "The witness is simple and its one-edge graph has no four-cycle. At least one of the two violation predicates holds. Comparison graphs are simple and satisfy all four weak conditions.",
+      "reviewer": "site-review-qfu-_l8DmBCxXf5weg4SfC8PcrwrbSNWiPFYixqqiQc",
+      "scope": "The baseline is the weak augmented maximum from Theorem Ten, identified by the inequality chain that introduces the open problems. Problem Three is separately numbered and asks for a single witness.",
+      "source_statement": "Section Nine, Open Problem Three, asks for an irreducible doubly simple form that violates the local opposite-cell condition or the cross-cell condition and improves the SOS rank lower bound."
+    },
+    "dependencies": "Section One gives the rank convention. Section Two supplies the graph definitions and form. Theorem Ten and the immediately preceding inequality chain identify the bound used in the frozen question.",
+    "domains": "The dimensions are natural numbers with at least two columns and at least as many rows as columns. Coordinates are real, and the comparison uses the very same graph type as the witness.",
+    "nonvacuity": "The empty graph belongs to the weak comparison class, which is finite and has a maximum. The displayed squares give an attained length, with universal minimality and the strict inequality still required.",
+    "preparer": "site-publication-91593de8ffd2629822cd034452d84b066ab03a0a",
+    "reviewer": "site-review-qfu-_l8DmBCxXf5weg4SfC8PcrwrbSNWiPFYixqqiQc",
+    "source_sha256": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511",
+    "target_digest": "daebb19ab8b953035b2e8224a54364a288016c331edb66440785fd58fd076e26"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Liqun Qi",
+      "Chunfeng Cui",
+      "Yi Xu"
+    ],
+    "locator": "Section Nine, Open Problem Three, printed pages thirty-two and thirty-three.",
+    "path": "README.md",
+    "prior_credit": "Qi, Cui and Xu give the weak augmented lower bound in Theorem Ten. Their examples in Sections Seven and Eight show that dropping either condition can allow reducible forms.",
+    "revision": "91593de8ffd2629822cd034452d84b066ab03a0a",
+    "sha256": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511"
+  },
+  "source_digest": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511",
+  "sources": {
+    "README.md": {
+      "sha256": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ m n : ℕ,\n    let Cell := Fin m × Fin n\n    let TwoEdge := Cell × Cell\n    let Graph := Finset Cell × Finset TwoEdge\n    let halves (e : TwoEdge) : Finset Cell := {e.1, e.2}\n    let opposite (e : TwoEdge) : Finset Cell := {(e.1.1, e.2.2), (e.2.1, e.1.2)}\n    let nondegenerate (e : TwoEdge) : Prop := e.1.1 ≠ e.2.1 ∧ e.1.2 ≠ e.2.2\n    let occupied (G : Graph) (c : Cell) : Prop :=\n      c ∈ G.1 ∨ ∃ e ∈ G.2, c ∈ halves e\n    let simple (G : Graph) : Prop :=\n      (∀ e ∈ G.2, e.1 ≠ e.2 ∧ Disjoint (halves e) G.1) ∧\n        ∀ e ∈ G.2, ∀ f ∈ G.2, e ≠ f → Disjoint (halves e) (halves f)\n    let noFourCycle (G : Graph) : Prop :=\n      ∀ i k : Fin m, ∀ j l : Fin n, i ≠ k → j ≠ l →\n        ¬ ((i, j) ∈ G.1 ∧ (i, l) ∈ G.1 ∧ (k, j) ∈ G.1 ∧ (k, l) ∈ G.1)\n    let violatesLocalOppositeCondition (G : Graph) : Prop :=\n      ∃ e ∈ G.2, nondegenerate e ∧ ∀ c ∈ opposite e, c ∈ G.1\n    let vertexDisjoint (A B : Finset Cell) : Prop :=\n      Disjoint (A.image Prod.fst) (B.image Prod.fst) ∧\n        Disjoint (A.image Prod.snd) (B.image Prod.snd)\n    let crossCells (A B : Finset Cell) : Finset Cell :=\n      (A.image Prod.fst).product (B.image Prod.snd) ∪\n        (B.image Prod.fst).product (A.image Prod.snd)\n    let violatesCrossCellCondition (G : Graph) : Prop :=\n      (∃ c ∈ G.1, ∃ e ∈ G.2, vertexDisjoint {c} (halves e) ∧\n        ∀ q ∈ crossCells {c} (halves e), occupied G q) ∨\n      (∃ e ∈ G.2, ∃ f ∈ G.2, vertexDisjoint (halves e) (halves f) ∧\n        ∀ q ∈ crossCells (halves e) (halves f), occupied G q)\n    let dependency (G : Graph) (e f : TwoEdge) : Prop :=\n      e ∈ G.2 ∧ f ∈ G.2 ∧ nondegenerate e ∧ nondegenerate f ∧ e ≠ f ∧\n        halves f ≠ opposite e ∧ (∀ c ∈ opposite e, occupied G c) ∧\n        ∃ c ∈ halves f, c ∈ opposite e\n    let noDisallowedCycle (G : Graph) : Prop :=\n      ¬ ∃ (k : ℕ) (cycle : Fin k → TwoEdge), 2 ≤ k ∧ Function.Injective cycle ∧\n        ∀ i : Fin k, dependency G (cycle i) (cycle (finRotate k i))\n    let edgeCount (G : Graph) : ℕ := G.1.card + G.2.card\n    let form (G : Graph) (x : Fin m → ℝ) (y : Fin n → ℝ) : ℝ :=\n      G.1.sum (fun c => (x c.1 * y c.2) ^ 2) +\n        G.2.sum (fun e => (x e.1.1 * y e.1.2 + x e.2.1 * y e.2.2) ^ 2)\n    let Bilinear := (Fin m → ℝ) →ₗ[ℝ] (Fin n → ℝ) →ₗ[ℝ] ℝ\n    let hasSOS (G : Graph) (r : ℕ) : Prop :=\n      ∃ f : Fin r → Bilinear, ∀ (x : Fin m → ℝ) (y : Fin n → ℝ),\n        form G x y = Finset.univ.sum (fun a : Fin r => (f a x y) ^ 2)\n    2 ≤ n ∧ n ≤ m ∧ ∃ G : Graph, simple G ∧ noFourCycle G ∧\n      (violatesLocalOppositeCondition G ∨ violatesCrossCellCondition G) ∧\n      hasSOS G (edgeCount G) ∧ (∀ r : ℕ, hasSOS G r → edgeCount G ≤ r) ∧\n      ∀ H : Graph, simple H → noFourCycle H → noDisallowedCycle H →\n        ¬ violatesLocalOppositeCondition H → ¬ violatesCrossCellCondition H →\n        edgeCount H < edgeCount G\n",
+    "state": "preparing",
+    "target_digest": "daebb19ab8b953035b2e8224a54364a288016c331edb66440785fd58fd076e26"
+  },
+  "target_id": "proposition"
+}
