@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equality of the two dimensions or exactly two columns is permitted. Degenerate two-edges remain available, and the disjunction includes witnesses violating both conditions.",
+      "clause": "witness",
+      "conclusion": "The same graph is irreducible and violates at least one of the local opposite-cell and cross-cell conditions, and the following comparison applies to that graph.",
+      "definitions": "The witness is a finite augmented bipartite graph and irreducibility refers to the minimum length of its associated real bilinear sum of squares.",
+      "dependencies": "The source uses its standing dimension convention and its definition of doubly simple forms. Lean binds the constructions and conditions locally.",
+      "hypotheses": "The dimensions have at least two columns and no fewer rows than columns. Simplicity and absence of a one-edge four-cycle apply to the witness.",
+      "nonvacuity": "This is a genuine existence claim because the local or cross-cell violation and the strict rank comparison are required of the same graph.",
+      "quantifiers": "The existential dimensions and graph bind a single witness. The source asks whether even one such example exists.",
+      "scope_and_credit": "Qi, Cui and Xu pose this question independently in Section Nine. The nearby long-cycle question concerns a different weak condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Sharing a row alone or a column alone is allowed within a two-edge. Nondegeneracy requires both the row indices and the column indices to differ.",
+      "clause": "augmented-graph",
+      "conclusion": "A finite pair-set encodes the graph. Interchanging the halves of a two-edge preserves every condition and its square, and simplicity excludes selecting both orderings.",
+      "definitions": "Rows and columns use separate finite index types. A two-edge has two halves, and occupancy means membership as a one-edge or as a half.",
+      "dependencies": "The finite index type with zero-based labels is in bijection with the source interval enumerated from one, without changing adjacency or the sums.",
+      "hypotheses": "The halves are distinct, avoid the one-edge set, and do not overlap the halves of a different selected two-edge.",
+      "nonvacuity": "The domain includes the empty graph and graphs with degenerate two-edges. The later violation disjunction is what forces a selected two-edge in the witness.",
+      "quantifiers": "For fixed dimensions the two finite sets range over cells and pairs of cells, and all selected two-edges are checked for simplicity.",
+      "scope_and_credit": "These conditions translate the graph definitions in the paper and constrain both the witness and the graphs used to compare edge counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated row or column labels do not produce a four-cycle. Halves of two-edges are not tested for this one-edge condition.",
+      "clause": "one-edge-four-cycle",
+      "conclusion": "For each such rectangle at least one corner is absent from the one-edge set.",
+      "definitions": "The conjunction of the four corner memberships expresses a four-cycle in the bipartite graph consisting of one-edges.",
+      "dependencies": "The condition comes from the standing definition of the augmented graph and from the weak four-cycle condition.",
+      "hypotheses": "The predicate is used together with simplicity on the witness and each graph entering the weak maximum.",
+      "nonvacuity": "The empty one-edge set satisfies this restriction. Its inclusion in the finite comparison class does not remove the separate strict inequality.",
+      "quantifiers": "The prohibition ranges over every pair of distinct rows and every pair of distinct columns in each graph.",
+      "scope_and_credit": "The paper uses this restriction before defining doubly simple forms, so it remains part of the third question even when another weak condition is violated.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A selected two-edge with a shared row or column still contributes one square. The one-edge expression is algebraically the product of the squared row and column coordinates.",
+      "clause": "displayed-form",
+      "conclusion": "The two finite sums define the form. Cardinality counts one term per one-edge and one term per two-edge.",
+      "definitions": "Each one-edge contributes one squared coordinate product. Each two-edge contributes the square of the sum of its two coordinate products.",
+      "dependencies": "The definition uses the real field and finite summation. It introduces no additional graph or positivity hypotheses.",
+      "hypotheses": "The displayed representation uses exactly the selected one-edges and two-edges, with the same normalization as Equation Two.",
+      "nonvacuity": "The displayed summands are bilinear before squaring, so the graph supplies an attained length equal to its total edge count.",
+      "quantifiers": "For each selected graph the expression is evaluated at all pairs of real row and column vectors.",
+      "scope_and_credit": "The frozen expression is Equation Two of Qi, Cui and Xu with finite-index coordinates and an equivalent order of multiplication and squaring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero denotes the empty sum. Including it only allows rank zero for the zero form and cannot create a qualifying witness under the strict edge comparison.",
+      "clause": "minimum-sos-length",
+      "conclusion": "The displayed number of edges is a feasible length and is a lower bound on all feasible lengths, so it is the minimum.",
+      "definitions": "Curried real linear maps encode forms that are linear in each vector argument. The length is the cardinality of the finite index type.",
+      "dependencies": "This definition uses the equality of real-valued functions as a pointwise universal equality, as required in the source.",
+      "hypotheses": "The minimum compares every exact representation of the same graph form, including representations unrelated to its selected edges.",
+      "nonvacuity": "The existence conjunct at the displayed length prevents the minimality claim from holding through a lack of feasible representations.",
+      "quantifiers": "For each natural length the representation may use any indexed family of real bilinear forms, and the equality must hold for every pair of real vectors.",
+      "scope_and_credit": "The paper defines irreducibility by equality of SOS rank with edge count. The frozen statement makes the associated minimum explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degenerate two-edges cannot trigger this branch, even though they can appear in a graph having some other violating pair.",
+      "clause": "local-opposite-violation",
+      "conclusion": "Both of the opposite cells are one-edges, which is precisely the forbidden local configuration used in the first branch.",
+      "definitions": "The opposite cells keep the two row labels and exchange the column labels of the edge halves.",
+      "dependencies": "The condition uses simplicity, the two set projections and the opposite-cell definition. The same predicate is negated for comparison graphs.",
+      "hypotheses": "Distinct rows and distinct columns are required here. Occupancy as a half of another two-edge does not count as being a one-edge.",
+      "nonvacuity": "Section Seven exhibits the local configuration concretely. For the target it only establishes that a local violation can occur, since the exhibited form is reducible.",
+      "quantifiers": "There exists a selected nondegenerate two-edge such that every cell in its two-cell opposite set belongs to the one-edge set.",
+      "scope_and_credit": "The local prohibition is from Qi, Cui and Xu. Their Proposition Twenty supplies an example of reducibility after dropping it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A pair of one-edges is outside the condition. A two-edge cannot pair with itself because its nonempty row and column sets would share vertices.",
+      "clause": "cross-cell-violation",
+      "conclusion": "The existence of such an all-occupied pair violates the condition that each eligible pair has at least one unoccupied cross cell.",
+      "definitions": "The cross set pairs the rows of the first edge with the columns of the second and the rows of the second with the columns of the first.",
+      "dependencies": "The introduction, the worked constructions, Proposition Twenty-Two and Section Nine settle the polarity despite the contradictory list framing in Definition One.",
+      "hypotheses": "The row sets must be disjoint and the column sets must be disjoint. A pair must contain a two-edge, which may be degenerate.",
+      "nonvacuity": "The published example in Proposition Twenty-Two makes the occupancy condition concrete, using three one-edges and a two-edge half among the four cross cells of its mixed pair.",
+      "quantifiers": "There exists a vertex-disjoint mixed pair or a vertex-disjoint pair of two-edges, and every cell in the cross set of the selected pair is occupied.",
+      "scope_and_credit": "The encoding follows the general rule of Definition Four. Its coordinate example and Remark Five contain inconsistent indices and counts. The fixed upstream graph definition follows the same cross-product rule.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-loops are excluded by the distinct-edge requirement. A noncomplementary two-cycle and every cycle of greater length are forbidden.",
+      "clause": "weak-admissibility-cycles",
+      "conclusion": "Deleting the arcs between complementary partners removes exactly the permitted two-cycles. Every disallowed simple directed cycle survives that deletion.",
+      "definitions": "A raw directed arc joins distinct nondegenerate two-edges when both opposite cells of its start are occupied and the endpoint owns one as a half.",
+      "dependencies": "Equality between the endpoint halves and the start opposite cells gives mutual complementarity for nondegenerate edges. The cyclic successor also tests the closing arc.",
+      "hypotheses": "Simplicity implies that when two edges are complementary each owns both opposite cells of the other. Hence each has exactly one outgoing arc, to its partner.",
+      "nonvacuity": "A complementary pair supplies an allowed two-cycle without creating any other cycle through that pair. The cycle condition only restricts the comparison graphs.",
+      "quantifiers": "For each comparison graph the cycle test checks all lengths at least two and all injective cyclic lists of selected nondegenerate two-edges.",
+      "scope_and_credit": "The clause formalizes the weak acyclicity condition in Qi, Cui and Xu and leaves the witness subject only to the conditions stated in the third question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tie with any comparison graph fails the strict inequality. Graphs with empty one-edge or two-edge sets remain eligible whenever their other requirements hold.",
+      "clause": "strict-weak-bound",
+      "conclusion": "The witness edge count exceeds every weakly admissible edge count in the same dimensions. Its minimum SOS length equals that count, so it strictly raises the SOS rank lower bound.",
+      "definitions": "The weak augmented Zarankiewicz number is the maximum of the total edge count over the finite class of simple weakly admissible graphs with those dimensions.",
+      "dependencies": "The leading graph count in the definition is the sum of cardinalities. Theorem Ten and the inequality chain identified immediately before the question give the comparison baseline.",
+      "hypotheses": "The comparison uses simplicity and all four weak conditions. No requirement that the one-edge count attain the classical Zarankiewicz number is imposed.",
+      "nonvacuity": "The comparison class contains the empty graph, so a maximum is attained in the nonempty finite class. The pointwise strict inequality therefore expresses strict improvement over that maximum.",
+      "quantifiers": "Every simple weakly admissible comparison graph is quantified on the witness row and column domains. The witness graph and dimensions remain fixed under that universal quantifier.",
+      "scope_and_credit": "Section Nine asks for improved bounds without a formula in the question sentence. The freeze makes the comparison explicit using the same-dimension weak augmented bound at the head of the preceding chain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31f360ef3e1c1b247464ef5daf27fe87f7d1f9c76b3d49d8064d16703f7e386c",
+  "repository": "lean4human/L4H-20261212-004013-BD85-QiCuiXuIrreducibleFormsBeyondWeakAdmissibility",
+  "reviewer_operation": "site-review-qfu-_l8DmBCxXf5weg4SfC8PcrwrbSNWiPFYixqqiQc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The numbered question on pages thirty-two and thirty-three combines existence, irreducibility, one or both of the specified violations, and strict improvement of the relevant rank lower bound. The clauses cover the standing dimensions, augmented graph definitions, displayed form, allowed SOS decompositions, both violation branches and all conditions on the same-dimension comparison class. Definition Four and Theorem Ten supply the comparison maximum and Section Nine places it at the head of the lower-bound chain. The cited original results about reducible examples leave the existence claim open.",
+  "source_digest": "b893df54a001f7818488cf1823db70c51224793bb39191985fb8db107cbd2511",
+  "target_id": "proposition"
+}
