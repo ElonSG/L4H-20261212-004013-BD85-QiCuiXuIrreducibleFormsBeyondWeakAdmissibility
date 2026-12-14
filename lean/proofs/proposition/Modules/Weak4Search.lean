@@ -86,15 +86,20 @@ def s11ForOnes (ones : List SquareCell) : Bool :=
       let free := rest.filter fun p => !holes.contains p
       searchMatching ones holes (11 - ones.length) free [])
 
-def firstRow (b : Fin 16) : List SquareCell :=
-  (List.finRange 4).filterMap fun j => if b.val.testBit j.val then some (cell 0 j) else none
+def maskRow (i : Fin 4) (b : Fin 16) : List SquareCell :=
+  (List.finRange 4).filterMap fun j => if b.val.testBit j.val then some (cell i j) else none
+
+def firstRow (b : Fin 16) : List SquareCell := maskRow 0 b
 
 def remainingRows : List SquareCell :=
   squareCells.filter (fun p => row p != 0)
 
+def length11FromRowPair (b b₁ : Fin 16) : Bool :=
+  (List.finRange 16).any fun b₂ =>
+  b₁ ≤ b₂ && (List.finRange 16).any fun b₃ =>
+    b₂ ≤ b₃ && s11ForOnes (firstRow b ++ maskRow 1 b₁ ++ maskRow 2 b₂ ++ maskRow 3 b₃)
+
 def length11From (b : Fin 16) : Bool :=
-  (List.range 4).any fun s =>
-    let k := 6 + s - (firstRow b).length
-    chooseAny k remainingRows (fun tail => s11ForOnes (firstRow b ++ tail))
+  (List.finRange 16).any (length11FromRowPair b)
 
 end XuYan

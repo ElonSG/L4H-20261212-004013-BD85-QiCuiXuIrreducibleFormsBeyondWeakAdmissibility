@@ -64,6 +64,7 @@ theorem weak_four_upper
     (hs : SimpleConfig one two) (hc4 : NoFour one)
     (b : Fin 16) (hb : canonicalMask b)
     (hfirst : firstRow b = ((List.finRange 4).filter (fun j => decide (cell 0 j ∈ one))).map (cell 0))
+    (h12 : rowMask one 1 ≤ rowMask one 2) (h23 : rowMask one 2 ≤ rowMask one 3)
     (hallow : ∀ e ∈ two, allowedEdge (cellList one) (cellList (holeSet one two)) e = true)
     (hcompat : ∀ e ∈ two, ∀ f ∈ two, e ≠ f →
       compatible (cellList (holeSet one two)) e f = true) :
@@ -77,7 +78,7 @@ theorem weak_four_upper
   have hholes (p : SquareCell) (hp : p ∈ cellList (holeSet one two)) :
       p ∈ cellList (holeSet one t) :=
     (mem_cellList ..).mpr (holeSet_anti hsub ((mem_cellList ..).mp hp))
-  exact no_config_eleven one t hsimple (by omega) h9 b hb hfirst (c4Free_of_noFour hc4)
+  exact no_config_eleven one t hsimple (by omega) h9 b hb hfirst h12 h23 (c4Free_of_noFour hc4)
     (fun e he => allowed_mono hholes (hallow e (hsub he)))
     (fun e he f hf hn => compatible_mono hholes (hcompat e (hsub he) f (hsub hf) hn))
 

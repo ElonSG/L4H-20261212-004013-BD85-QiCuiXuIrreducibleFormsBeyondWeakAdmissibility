@@ -37,26 +37,59 @@ theorem c4Free_of_noFour {one : Finset SquareCell}
     · exact Or.inl hjl
   · exact Or.inl hik
 
-theorem length11From_of_success {one : Finset SquareCell} (h6 : 6 ≤ one.card)
-    (h9 : one.card ≤ 9) (hmatch : s11ForOnes (cellList one) = true)
-    (b : Fin 16)
-    (hb : firstRow b = ((List.finRange 4).filter (fun j => decide (cell 0 j ∈ one))).map (cell 0)) :
+def rowSet (one : Finset SquareCell) (i : Fin 4) : Finset (Fin 4) :=
+  Finset.univ.filter (fun j => cell i j ∈ one)
+
+def maskSet (b : Fin 16) : Finset (Fin 4) :=
+  Finset.univ.filter (fun j => b.val.testBit j.val)
+
+theorem maskSet_surjective : Function.Surjective maskSet := by
+  decide
+
+noncomputable def rowMask (one : Finset SquareCell) (i : Fin 4) : Fin 16 :=
+  Classical.choose (maskSet_surjective (rowSet one i))
+
+theorem rowMask_spec (one : Finset SquareCell) (i : Fin 4) :
+    maskSet (rowMask one i) = rowSet one i :=
+  Classical.choose_spec (maskSet_surjective (rowSet one i))
+
+theorem maskSet_injective : Function.Injective maskSet := by
+  decide
+
+theorem maskRow_select (i : Fin 4) (b : Fin 16) :
+    maskRow i b = ((List.finRange 4).filter (fun j => decide (j ∈ maskSet b))).map (cell i) := by
+  have h : ∀ (i : Fin 4) (b : Fin 16),
+    maskRow i b = ((List.finRange 4).filter (fun j => decide (j ∈ maskSet b))).map (cell i) := by
+    decide
+  exact h i b
+
+private theorem fourRows :
+    squareCells = (List.finRange 4).map (cell 0) ++ (List.finRange 4).map (cell 1) ++
+      (List.finRange 4).map (cell 2) ++ (List.finRange 4).map (cell 3) := by decide
+
+theorem length11From_of_success {one : Finset SquareCell}
+    (hmatch : s11ForOnes (cellList one) = true) (b : Fin 16)
+    (hb : firstRow b = ((List.finRange 4).filter (fun j => decide (cell 0 j ∈ one))).map (cell 0))
+    (h12 : rowMask one 1 ≤ rowMask one 2) (h23 : rowMask one 2 ≤ rowMask one 3) :
     length11From b = true := by
-  let tail := remainingRows.filter (fun p => decide (p ∈ one))
-  have hl : firstRow b ++ tail = cellList one := by
-    simp only [cellList, firstRowAndRest, List.filter_append, hb, tail]
-    congr 1
-    rw [List.filter_map]
+  have hm (i : Fin 4) :
+      maskRow i (rowMask one i) =
+      ((List.finRange 4).filter (fun j => decide (cell i j ∈ one))).map (cell i) := by
+    rw [maskRow_select,rowMask_spec]
+    simp [rowSet]
+  have hl : firstRow b ++ maskRow 1 (rowMask one 1) ++ maskRow 2 (rowMask one 2) ++
+      maskRow 3 (rowMask one 3) = cellList one := by
+    rw [hb, hm, hm, hm,cellList,fourRows]
+    simp only [List.filter_append,List.filter_map]
     rfl
-  have htail : List.Sublist tail remainingRows := List.filter_sublist
-  have lh := congrArg List.length hl
-  rw [List.length_append,length_cellList] at lh
-  unfold length11From
+  unfold length11From length11FromRowPair
   apply List.any_eq_true.mpr
-  refine ⟨one.card-6, List.mem_range.mpr ?_, ?_⟩
-  · omega
-  · have hc : 6 + (one.card-6) - (firstRow b).length = tail.length := by omega
-    rw [hc]
-    exact chooseAny_of_sublist htail _ (hl ▸ hmatch)
+  refine ⟨rowMask one 1,by simp,?_⟩
+  apply List.any_eq_true.mpr
+  refine ⟨rowMask one 2,by simp,?_⟩
+  simp only [Bool.and_eq_true,decide_eq_true_eq]
+  refine ⟨h12,List.any_eq_true.mpr ⟨rowMask one 3,by simp,?_⟩⟩
+  rw [Bool.and_eq_true,decide_eq_true_eq,hl]
+  exact ⟨h23,hmatch⟩
 
 end XuYan

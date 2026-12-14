@@ -9,6 +9,7 @@ theorem no_config_eleven
     (h9 : one.card ≤ 9)
     (b : Fin 16) (hb : canonicalMask b)
     (hfirst : firstRow b = ((List.finRange 4).filter (fun j => decide (cell 0 j ∈ one))).map (cell 0))
+    (h12 : rowMask one 1 ≤ rowMask one 2) (h23 : rowMask one 2 ≤ rowMask one 3)
     (hc4 : c4Free (cellList one) = true)
     (hallow : ∀ e ∈ two, allowedEdge (cellList one) (cellList (holeSet one two)) e = true)
     (hcompatible : ∀ e ∈ two, ∀ f ∈ two, e ≠ f →
@@ -64,7 +65,7 @@ theorem no_config_eleven
     apply chooseAny_of_sublist (holes_sublist one two)
     rw [matching_cells hs]
     exact hmatch
-  have hfound := length11From_of_success h6 h9 success b hfirst
+  have hfound := length11From_of_success success b hfirst h12 h23
   rw [no_length_eleven b hb] at hfound
   contradiction
 

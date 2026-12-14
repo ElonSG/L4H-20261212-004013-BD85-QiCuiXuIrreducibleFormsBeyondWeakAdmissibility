@@ -1,5 +1,5 @@
 import Weak4GridAllowed
-import Weak4Normalize
+import Weak4SortRows
 
 namespace XuYan
 
@@ -62,7 +62,9 @@ private theorem no_two_cycle (G : Grid4) (hn : gridNoCycle G) {e f : Edge4}
   · exact h2
 
 private theorem gridUpperNormalized (G : Grid4) (hnormal : normalizedFirstRow G) (hs : gridSimple G) (hc : gridNoFour G)
-    (hd : gridNoCycle G) (hl : ¬ gridLocalBad G) (hw : ¬ gridCrossOneBad G) :
+    (hd : gridNoCycle G) (hl : ¬ gridLocalBad G) (hw : ¬ gridCrossOneBad G)
+    (h12 : rowMask (encodeOne G) 1 ≤ rowMask (encodeOne G) 2)
+    (h23 : rowMask (encodeOne G) 2 ≤ rowMask (encodeOne G) 3) :
     G.1.card + G.2.card < 11 := by
   have hcompat : ∀ e ∈ encodeTwo G, ∀ f ∈ encodeTwo G, e ≠ f →
       compatible (cellList (holeSet (encodeOne G) (encodeTwo G))) e f = true := by
@@ -88,7 +90,7 @@ private theorem gridUpperNormalized (G : Grid4) (hnormal : normalizedFirstRow G)
     intro j _
     simp [gridNeighbors, ← codeCell_pair]
   have h := weak_four_upper (encodeOne G) (encodeTwo G) (code_simple G hs) (code_noFour G hc)
-    b hb hfirst (code_allowed G hl hw) hcompat
+    b hb hfirst h12 h23 (code_allowed G hl hw) hcompat
   simpa [encodeOne,encodeTwo] using h
 
 theorem gridUpper (G : Grid4) (hs : gridSimple G) (hc : gridNoFour G)
@@ -100,10 +102,16 @@ theorem gridUpper (G : Grid4) (hs : gridSimple G) (hc : gridNoFour G)
   simp only [encodeOne, encodeTwo, Finset.card_map, Fintype.card_fin] at hcount
   have h6 : 6 ≤ G.1.card := by omega
   obtain ⟨r,c,h⟩ := normalize_grid G h6
-  have hh := gridUpperNormalized (relabel r c G) h (simple_relabel r c G hs)
-    (noFour_relabel r c G hc) (noCycle_relabel r c G hd)
-    (localBad_relabel r c G hl) (crossBad_relabel r c G hw)
-  exact hn (by simpa [relabel] using hh)
+  let H := relabel r c G
+  obtain ⟨s,hnormal,h12,h23⟩ := sort_other_rows H h
+  let K := relabel s (Equiv.refl _) H
+  have hh := gridUpperNormalized K hnormal
+    (simple_relabel s _ H (simple_relabel r c G hs))
+    (noFour_relabel s _ H (noFour_relabel r c G hc))
+    (noCycle_relabel s _ H (noCycle_relabel r c G hd))
+    (localBad_relabel s _ H (localBad_relabel r c G hl))
+    (crossBad_relabel s _ H (crossBad_relabel r c G hw)) h12 h23
+  exact hn (by simpa [K,H,relabel] using hh)
 
 theorem witness_cross_bad : gridCrossOneBad (witnessOne,witnessTwo) := by
   refine ⟨(3,3),by decide,((0,1),(0,2)),by decide,by simp [gridVertexDisjoint, gridHalves],?_⟩
